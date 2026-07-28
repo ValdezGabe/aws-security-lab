@@ -1,6 +1,6 @@
 # AWS Security Lab
 
-Hands on work demonstrating cloud security fundamentals on AWS. I broke things on purpose, detected the damage using real AWS tooling, fixed it, and put controls in place so it can't happen again. This was my first hands on cloud security project.
+Hands on work demonstrating cloud security fundamentals on AWS. I broke things on purpose, detected the damage using real AWS tooling, fixed it, and put controls in place so it can't happen again.
 
 ## What's here
 
