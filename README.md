@@ -1,29 +1,31 @@
-# AWS Security Labs
+# AWS Security Lab
 
-Two hands-on labs demonstrating cloud security fundamentals on AWS: breaking, detecting, and fixing common misconfigurations, followed by a least-privilege IAM design exercise.
+Hands on work demonstrating cloud security fundamentals on AWS. I broke things on purpose, detected the damage using real AWS tooling, fixed it, and put controls in place so it can't happen again. This was my first hands on cloud security project.
 
 ## What's here
 
-**Cloud Misconfiguration Lab.** I stood up an AWS account and intentionally introduced a set of common, high-impact misconfigurations: a publicly readable S3 bucket, an over-permissive IAM user (`AdministratorAccess`, a wildcard-action policy, and an `iam:PassRole` privilege-escalation path), and exposed long-lived access keys. I then detected each finding using native AWS tooling — IAM Access Analyzer, AWS Config, Security Hub, GuardDuty, and CloudTrail — before remediating and, where possible, putting a preventive control in place (Block Public Access at the account level, least-privilege IAM policies scoped to a single resource) so the same misconfiguration can't recur.
+**Cloud misconfiguration work.** I stood up an AWS account and intentionally introduced a set of common, high impact misconfigurations: a publicly readable S3 bucket, an over permissive IAM user with AdministratorAccess, a wildcard action policy, and an iam:PassRole privilege escalation path, and exposed long lived access keys committed to a git repo. I detected each finding using native AWS tooling, IAM Access Analyzer, AWS Config, and gitleaks for the leaked keys, then remediated everything and put preventive controls in place so the same misconfiguration can't come back.
 
-**Least-Privilege IAM Design (in progress).** A design exercise modeling least-privilege access for a fictional org, diagrammed in draw.io and backed by real IAM policy JSON — including an explicit `iam:PassRole` restriction that closes the escalation path found in Lab A.
+Full writeup with screenshots is in [`findings.md`](./findings.md).
 
+**Least privilege IAM design (in progress).** A design exercise modeling least privilege access for a fictional org, diagrammed in draw.io and backed by real IAM policy JSON, including an explicit iam:PassRole restriction that closes the escalation path found in the misconfiguration work above.
 
-## Findings
+## Why this matters
 
-See [`findings.md`](./findings.md) for the full table of misconfigurations, how each was detected, and how each was remediated.
+Finding a misconfiguration after the fact is one skill. Designing access correctly from the start is a different one. This project covers both: react to something already broken, then design something that avoids the problem entirely.
+
+This work is also the manual, investigative counterpart to a separate project I'm building, an automated S3 threat detection and remediation engine using CloudTrail, EventBridge, and Lambda. That project automates the response to one specific finding from this lab, public bucket exposure, into a near real time, auto remediating pipeline with Slack alerting. This lab shows breadth across many services with manual detection. That project shows depth, one finding, fully automated.
 
 ## Structure
 
 ```
 aws-security-lab/
 ├── README.md
-├── findings.md      # misconfigurations, detection method, remediation, evidence
-├── screenshots/      # proof of exploit, detection, and post-remediation state
-├── policies/         # IAM policy JSON used to build and fix each finding
-└── diagrams/         # draw.io diagrams for the Lab B least-privilege design
+├── findings.md       misconfigurations, detection method, remediation, evidence
+├── screenshots/      proof of exploit, detection, and post remediation state
+└── diagrams/         draw.io diagrams for the least privilege design work
 ```
 
 ## Environment
 
-All work done in a personal AWS account, isolated from any institutional or work environment. All uploaded/test data is synthetic and clearly labeled as such.
+All work done in a personal AWS account, isolated from any institutional or work environment. All test data is synthetic and clearly labeled as such.
