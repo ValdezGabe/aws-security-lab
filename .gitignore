@@ -1,0 +1,7 @@
+*.env
+lab-fake-data.txt
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+ 
