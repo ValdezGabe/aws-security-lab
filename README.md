@@ -12,9 +12,9 @@ Full writeup with screenshots is in [`findings.md`](./findings.md).
 
 ## Why this matters
 
-Finding a misconfiguration after the fact is one skill. Designing access correctly from the start is a different one. This project covers both: react to something already broken, then design something that avoids the problem entirely.
+Most security scanners are built to find vulnerabilities, known bugs in software, missing patches, outdated packages. Misconfigurations are different. Nothing is broken in the code, the system is working exactly as configured, it is just configured wrong. A scanner won't always catch a public bucket or an over permissive IAM policy the way it catches a CVE, but those misconfigurations are just as likely, if not more likely, to cause an outage or a breach in a real cloud environment.
 
-This work is also the manual, investigative counterpart to a separate project I'm building, an automated S3 threat detection and remediation engine using CloudTrail, EventBridge, and Lambda. That project automates the response to one specific finding from this lab, public bucket exposure, into a near real time, auto remediating pipeline with Slack alerting. This lab shows breadth across many services with manual detection. That project shows depth, one finding, fully automated.
+Finding a misconfiguration after the fact is one skill. Designing access correctly from the start is a different one. This project covers both: react to something already broken, then design something that avoids the problem entirely.
 
 ## Structure
 
